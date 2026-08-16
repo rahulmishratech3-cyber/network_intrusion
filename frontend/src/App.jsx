@@ -106,9 +106,9 @@ function LoginScreen({ onLogin }) {
       <div className="glow-orb orb-1" /><div className="glow-orb orb-2" />
       <div className="login-card premium-glass">
         <div className="login-logo">
-          <Shield size={52} style={{ color: "#3b82f6", filter: "drop-shadow(0 0 16px #3b82f6)" }} />
-          <h1 style={{ fontSize: "2rem", fontWeight: 800, marginTop: 16, letterSpacing: "-0.02em" }}>
-            N3Rah <span style={{ color: "#3b82f6" }}>Enterprise</span>
+          <img src="/n3rah_logo.svg" alt="N3RAH Enterprise" style={{ width: 110, height: 110, filter: "drop-shadow(0 0 20px rgba(56,189,248,0.4))" }} />
+          <h1 style={{ fontSize: "2rem", fontWeight: 800, marginTop: 12, letterSpacing: "-0.02em" }}>
+            N3Rah <span style={{ color: "#38bdf8" }}>Enterprise</span>
           </h1>
           <p style={{ color: "#64748b", fontSize: "0.875rem", marginTop: 4 }}>
             Network Intrusion Detection &amp; Prevention System
@@ -581,9 +581,7 @@ function App() {
       {/* Sidebar */}
       <nav className="h-sidebar premium-glass">
         <div className="logo">
-          <div className="logo-icon-wrap">
-            <Shield size={26} style={{ color: "#38bdf8" }} />
-          </div>
+          <img src="/n3rah_logo.svg" alt="N3RAH Logo" style={{ width: 44, height: 44, objectFit: "contain", filter: "drop-shadow(0 0 12px rgba(56,189,248,0.3))" }} />
           <div className="logo-text">
             <h2>N3Rah<span className="accent"></span></h2>
             <p className="subtitle">Enterprise Edition</p>

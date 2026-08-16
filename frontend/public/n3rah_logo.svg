@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 550" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="cyberBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Shield -->
+  <path d="M 250, 20 L 450, 80 C 450, 320 370, 450 250, 520 C 130, 450 50, 320 50, 80 Z" 
+        fill="none" stroke="url(#shieldBorder)" stroke-width="16" stroke-linejoin="round" />
+  
+  <!-- Inner Shield Line -->
+  <path d="M 250, 40 L 430, 95 C 430, 305 355, 430 250, 495 C 145, 430 70, 305 70, 95 Z" 
+        fill="none" stroke="#0ea5e9" stroke-width="6" opacity="0.85" />
+
+  <!-- Top WiFi Signal Waves -->
+  <g fill="none" stroke="url(#cyberBlue)" stroke-width="10" stroke-linecap="round">
+    <path d="M 180, 140 A 90 90 0 0 1 320, 140" />
+    <path d="M 200, 165 A 65 65 0 0 1 300, 165" />
+    <path d="M 220, 190 A 40 40 0 0 1 280, 190" />
+    <circle cx="250" cy="210" r="7" fill="#38bdf8" stroke="none" />
+  </g>
+
+  <!-- Bold N3RAH Text -->
+  <text x="250" y="278" font-family="'Outfit', 'Inter', 'Montserrat', sans-serif" font-weight="900" font-size="64" letter-spacing="4" fill="#38bdf8" text-anchor="middle">
+    N3RAH
+  </text>
+
+  <!-- Lower Network Node Graph Lines -->
+  <g stroke="#0ea5e9" stroke-width="3" opacity="0.85">
+    <line x1="120" y1="330" x2="250" y2="440" />
+    <line x1="380" y1="330" x2="250" y2="440" />
+    <line x1="120" y1="330" x2="250" y2="330" />
+    <line x1="380" y1="330" x2="250" y2="330" />
+    <line x1="180" y1="380" x2="320" y2="380" />
+    <line x1="180" y1="380" x2="250" y2="330" />
+    <line x1="320" y1="380" x2="250" y2="330" />
+    <line x1="120" y1="330" x2="180" y2="380" />
+    <line x1="380" y1="330" x2="320" y2="380" />
+  </g>
+
+  <!-- Nodes (Circles) -->
+  <circle cx="120" cy="330" r="10" fill="#0ea5e9" />
+  <circle cx="380" cy="330" r="10" fill="#0ea5e9" />
+  <circle cx="180" cy="380" r="9" fill="#475569" />
+  <circle cx="320" cy="380" r="9" fill="#475569" />
+  <circle cx="250" cy="440" r="11" fill="#38bdf8" />
+  
+  <!-- Central Pulse Eye -->
+  <g transform="translate(250, 330)">
+    <path d="M -26,0 Q 0,-18 26,0 Q 0,18 -26,0 Z" fill="#030712" stroke="#38bdf8" stroke-width="3" />
+    <circle cx="0" cy="0" r="8" fill="#38bdf8" />
+    <circle cx="-2" cy="-2" r="2.5" fill="#ffffff" />
+    <path d="M -50,0 L -26,0 L -16,-9 L -5,10 L 5,-10 L 16,9 L 26,0 L 50,0" fill="none" stroke="#38bdf8" stroke-width="2" />
+  </g>
+</svg>
