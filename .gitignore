@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Environment variables
+.env
+
+# Virtual environments
+.venv/
+.venv_win/
+env/
+venv/
+ENV/
+
+# PyInstaller / Build artifacts
+build/
+dist/
+*.spec
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.DS_Store

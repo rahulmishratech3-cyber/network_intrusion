@@ -1,0 +1,257 @@
+# ============================================================
+#  NIDS-Nexus Enterprise — Signature Rule Database
+#  Edit this file to add/modify/disable rules without touching code.
+#  Severity levels: LOW | MEDIUM | HIGH | CRITICAL
+# ============================================================
+
+# ── Blacklisted IPs ──────────────────────────────────────────────────────────
+blacklisted_ips:
+  - "192.168.1.100"
+  - "10.0.0.50"
+  - "185.153.196.22"
+  - "45.142.212.100"   # Known scanner
+  - "194.165.16.70"    # Known C2 node
+  - "91.92.109.196"    # Known ransomware drop server
+
+# ── Port Rules ───────────────────────────────────────────────────────────────
+port_rules:
+  - name: "Metasploit Default Reverse Shell"
+    ports: [4444]
+    severity: CRITICAL
+    description: "Default Metasploit meterpreter listener port"
+
+  - name: "Back Orifice / Elite Hacker Port"
+    ports: [31337]
+    severity: CRITICAL
+    description: "Back Orifice 2000 RAT default port"
+
+  - name: "IRC Botnet C2"
+    ports: [6660, 6661, 6662, 6663, 6664, 6665, 6666, 6667, 6668, 6669]
+    severity: HIGH
+    description: "IRC ports commonly used for botnet Command & Control"
+
+  - name: "MS-RPC (WannaCry / EternalBlue)"
+    ports: [135]
+    severity: HIGH
+    description: "Microsoft RPC endpoint mapper, targeted by ransomware"
+
+  - name: "SMB (EternalBlue / WannaCry)"
+    ports: [445]
+    severity: HIGH
+    description: "Server Message Block protocol, vector for WannaCry/NotPetya"
+
+  - name: "Netbus RAT"
+    ports: [12345, 12346]
+    severity: CRITICAL
+    description: "Netbus Remote Access Trojan"
+
+  - name: "Sub7 Trojan"
+    ports: [27374]
+    severity: CRITICAL
+    description: "Sub7 RAT default port"
+
+  - name: "Ethereum/Blockchain RPC (Crypto Mining C2)"
+    ports: [8545, 8546]
+    severity: MEDIUM
+    description: "Ethereum JSON-RPC — often abused by crypto miners"
+
+  - name: "Tor SOCKS Proxy"
+    ports: [9050, 9051]
+    severity: MEDIUM
+    description: "Tor network traffic anonymization"
+
+  - name: "Cobalt Strike Default Beacon"
+    ports: [50050]
+    severity: CRITICAL
+    description: "Cobalt Strike team server default port"
+
+  - name: "Radmin Remote Admin"
+    ports: [4899]
+    severity: HIGH
+    description: "Radmin remote control software, often exploited"
+
+  - name: "VNC (Unauthenticated Access Risk)"
+    ports: [5900, 5901, 5902]
+    severity: MEDIUM
+    description: "VNC remote desktop — commonly targeted in brute force"
+
+  - name: "RDP Brute Force Target"
+    ports: [3389]
+    severity: MEDIUM
+    description: "Remote Desktop Protocol — high-frequency brute force target"
+
+  - name: "Telnet (Cleartext Protocol)"
+    ports: [23]
+    severity: LOW
+    description: "Telnet transmits credentials in cleartext"
+
+# ── Payload Regex Rules ───────────────────────────────────────────────────────
+payload_rules:
+
+  # ── SQL Injection ──────────────────────────────────────────────────────────
+  - name: "SQL Injection - UNION SELECT"
+    category: "SQL Injection"
+    pattern: "union.{0,20}select"
+    severity: HIGH
+    cve: "CWE-89"
+    description: "Classic UNION-based SQL injection attempt"
+
+  - name: "SQL Injection - SLEEP/Blind"
+    category: "SQL Injection"
+    pattern: "(sleep\\s*\\(|benchmark\\s*\\(|waitfor\\s+delay)"
+    severity: HIGH
+    cve: "CWE-89"
+    description: "Time-based blind SQL injection attempt"
+
+  - name: "SQL Injection - OR 1=1"
+    category: "SQL Injection"
+    pattern: "(or|and)\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1"
+    severity: HIGH
+    cve: "CWE-89"
+    description: "Boolean-based SQL injection bypass"
+
+  - name: "SQL Injection - DROP/TRUNCATE"
+    category: "SQL Injection"
+    pattern: "(drop\\s+table|truncate\\s+table|delete\\s+from)"
+    severity: CRITICAL
+    cve: "CWE-89"
+    description: "Destructive SQL injection attempt"
+
+  # ── XSS ───────────────────────────────────────────────────────────────────
+  - name: "XSS - Script Tag"
+    category: "Cross-Site Scripting"
+    pattern: "<script[^>]*>"
+    severity: MEDIUM
+    cve: "CWE-79"
+    description: "Reflected XSS script tag injection"
+
+  - name: "XSS - Event Handler"
+    category: "Cross-Site Scripting"
+    pattern: "(onerror|onload|onmouseover|onclick)\\s*="
+    severity: MEDIUM
+    cve: "CWE-79"
+    description: "XSS via HTML event handler injection"
+
+  - name: "XSS - JavaScript Protocol"
+    category: "Cross-Site Scripting"
+    pattern: "javascript\\s*:"
+    severity: MEDIUM
+    cve: "CWE-79"
+    description: "XSS via javascript: protocol in href/src"
+
+  # ── Path Traversal ─────────────────────────────────────────────────────────
+  - name: "Path Traversal - /etc/passwd"
+    category: "Path Traversal"
+    pattern: "\\.\\./.*etc/passwd"
+    severity: HIGH
+    cve: "CWE-22"
+    description: "Linux credential file read attempt via directory traversal"
+
+  - name: "Path Traversal - /proc/self"
+    category: "Path Traversal"
+    pattern: "/proc/self/(environ|cmdline|maps)"
+    severity: HIGH
+    cve: "CWE-22"
+    description: "Linux /proc filesystem enumeration attempt"
+
+  - name: "Path Traversal - Windows System"
+    category: "Path Traversal"
+    pattern: "(\\.\\./|%2e%2e/).*windows/system32"
+    severity: HIGH
+    cve: "CWE-22"
+    description: "Windows system directory traversal attempt"
+
+  # ── Remote Code Execution ──────────────────────────────────────────────────
+  - name: "RCE - cmd.exe"
+    category: "Remote Code Execution"
+    pattern: "cmd\\.exe"
+    severity: CRITICAL
+    cve: "CWE-78"
+    description: "Windows command shell invocation in payload"
+
+  - name: "RCE - PowerShell"
+    category: "Remote Code Execution"
+    pattern: "powershell(\\.exe)?\\s*(-[a-z]|\\s)"
+    severity: CRITICAL
+    cve: "CWE-78"
+    description: "PowerShell execution detected in payload"
+
+  - name: "RCE - Bash Shell"
+    category: "Remote Code Execution"
+    pattern: "(/bin/sh|/bin/bash)\\s"
+    severity: CRITICAL
+    cve: "CWE-78"
+    description: "Linux shell invocation in payload"
+
+  - name: "RCE - wget/curl Download"
+    category: "Remote Code Execution"
+    pattern: "(wget|curl)\\s+http"
+    severity: HIGH
+    cve: "CWE-78"
+    description: "Remote file download attempt via payload"
+
+  # ── Web Shells ─────────────────────────────────────────────────────────────
+  - name: "Web Shell - eval(base64)"
+    category: "Web Shell"
+    pattern: "eval\\s*\\(\\s*base64_decode"
+    severity: CRITICAL
+    cve: "CWE-94"
+    description: "PHP web shell using base64-encoded eval"
+
+  - name: "Web Shell - c99/r57"
+    category: "Web Shell"
+    pattern: "(c99shell|r57shell|phpspy|b374k)"
+    severity: CRITICAL
+    cve: "CWE-94"
+    description: "Known PHP web shell fingerprint detected"
+
+  # ── Scanner Fingerprints ───────────────────────────────────────────────────
+  - name: "Scanner - Nmap"
+    category: "Reconnaissance"
+    pattern: "nmap"
+    severity: LOW
+    cve: ""
+    description: "Nmap port scanner fingerprint in User-Agent or payload"
+
+  - name: "Scanner - Nikto"
+    category: "Reconnaissance"
+    pattern: "nikto"
+    severity: MEDIUM
+    cve: ""
+    description: "Nikto web vulnerability scanner detected"
+
+  - name: "Scanner - SQLMap"
+    category: "Reconnaissance"
+    pattern: "sqlmap"
+    severity: HIGH
+    cve: "CWE-89"
+    description: "SQLMap automated SQL injection tool detected"
+
+  - name: "Scanner - Masscan"
+    category: "Reconnaissance"
+    pattern: "masscan"
+    severity: MEDIUM
+    cve: ""
+    description: "Masscan high-speed scanner fingerprint"
+
+  # ── Malware / C2 Patterns ──────────────────────────────────────────────────
+  - name: "C2 - Cobalt Strike Beacon (x64)"
+    category: "Malware C2"
+    pattern: "\\x4d\\x5a.{200,}\\x68\\x74\\x74\\x70"
+    severity: CRITICAL
+    cve: "CWE-506"
+    description: "Possible Cobalt Strike beacon shellcode pattern"
+
+  - name: "Credential Theft - Basic Auth Sniff"
+    category: "Credential Theft"
+    pattern: "Authorization:\\s*Basic\\s+"
+    severity: MEDIUM
+    cve: "CWE-261"
+    description: "HTTP Basic Authentication credentials in cleartext"
+
+  - name: "Data Exfil - SSH Private Key"
+    category: "Data Exfiltration"
+    pattern: "BEGIN (RSA|EC|OPENSSH) PRIVATE KEY"
+    severity: CRITICAL
+    cve: "CWE-312"
+    description: "SSH/TLS private key material detected in payload"

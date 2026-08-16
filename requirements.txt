@@ -1,0 +1,23 @@
+# NIDS-Nexus Enterprise — Python Dependencies
+# Install: pip install -r requirements.txt
+
+# Core networking
+scapy
+
+# ML & data
+scikit-learn
+numpy
+pandas
+
+# Web framework
+flask
+flask-socketio
+flask-jwt-extended
+flask-cors
+eventlet
+
+# Config & utilities
+python-dotenv
+pyyaml
+requests
+colorama
